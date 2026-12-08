@@ -54,7 +54,7 @@ def test_authorized_simulation_lifecycle():
     assert res_outage.json()["status"] == "SUCCESS"
     assert res_outage.json()["action"] == "SIMULATED_OUTAGE_TRIGGERED"
 
-    # Wait for rate-limit cooldown before triggering recovery
+    # Wait for rate-limit cooldown (1.5s) before triggering recovery
     time.sleep(1.6)
 
     # Trigger simulated recovery with valid key
