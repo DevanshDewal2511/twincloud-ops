@@ -1,3 +1,4 @@
+import time
 from fastapi.testclient import TestClient
 from app.main import app
 
@@ -52,6 +53,9 @@ def test_authorized_simulation_lifecycle():
     assert res_outage.status_code == 200
     assert res_outage.json()["status"] == "SUCCESS"
     assert res_outage.json()["action"] == "SIMULATED_OUTAGE_TRIGGERED"
+
+    # Wait for rate-limit cooldown before triggering recovery
+    time.sleep(1.6)
 
     # Trigger simulated recovery with valid key
     res_recover = client.post("/api/simulate/recover?node=aws-primary", headers=headers)
